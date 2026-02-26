@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DATABASE_URL=mysql+pymysql://devnotes:devnotes@db:3306/devnotes
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=devnotes
+      - MYSQL_USER=devnotes
+      - MYSQL_PASSWORD=devnotes
+      - MYSQL_ROOT_PASSWORD=devnotes
+    ports:
+      - "3306:3306"
+    volumes:
+      - devnotes-mysql:/var/lib/mysql
+
+volumes:
+  devnotes-mysql:

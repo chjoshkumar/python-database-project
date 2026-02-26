@@ -1,0 +1,5 @@
+{
+  "name": "DevNotes Full-Stack",
+  "description": "A full-stack application with a FastAPI backend and a React frontend for managing notes.",
+  "requestFramePermissions": []
+}
